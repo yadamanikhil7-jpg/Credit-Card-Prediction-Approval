@@ -1,0 +1,163 @@
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.1; }
+    50% { transform: translateY(-20px) translateX(10px); opacity: 0.15; }
+}
+
+@keyframes float2 {
+    0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.08; }
+    50% { transform: translateY(30px) translateX(-15px); opacity: 0.12; }
+}
+
+@keyframes float3 {
+    0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.12; }
+    50% { transform: translateY(-30px) translateX(20px); opacity: 0.18; }
+}
+
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background: linear-gradient(-45deg, #007bff, #0056b3, #e91e63, #00bcd4);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before, body::after {
+    content: '';
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+body::before {
+    top: -100px;
+    right: -100px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: float 20s ease-in-out infinite;
+}
+
+body::after {
+    bottom: -50px;
+    left: -100px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 2px, transparent 2px);
+    background-size: 50px 50px;
+    animation: float2 25s ease-in-out infinite;
+}
+
+.container{
+    width:520px;
+    margin:40px auto;
+    background:linear-gradient(180deg,#ffffff 0%, #fbfdff 100%);
+    padding:28px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(23,65,128,0.08), 0 20px 60px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:15px;
+}
+
+.quick-fill{
+    display:flex;
+    gap:8px;
+    margin-bottom:20px;
+    justify-content:center;
+}
+
+.fill-btn{
+    padding:8px 14px;
+    background:#6c757d;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:13px;
+    cursor:pointer;
+    transition:background 0.3s;
+}
+
+.fill-btn:hover{
+    background:#5a6268;
+}
+
+.container header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+
+.brand-dot{width:12px;height:12px;border-radius:50%;background:#007bff;box-shadow:0 2px 6px rgba(0,123,255,0.35)}
+
+label{
+    display:block;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:5px;
+    border:1px solid #ccc;
+    box-sizing:border-box;
+}
+
+input:focus,select:focus{outline:none;border-color:#007bff;box-shadow:0 4px 14px rgba(0,123,255,0.08)}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+#result{
+    margin-top:25px;
+    font-size:22px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.form-actions{
+    display:flex;
+    gap:10px;
+}
+
+.form-actions button{
+    width:100%;
+}
+
+.outcome{
+    font-size:20px;
+    margin-bottom:6px;
+}
+
+.explain{
+    font-size:13px;
+    color:#333;
+}
+
+@media (max-width:520px){
+    .container{width:92%;padding:20px}
+}

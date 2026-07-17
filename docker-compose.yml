@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    container_name: cc_approval_web
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./:/app:rw
+    environment:
+      - MODEL_PATH=/app/model.joblib
+
+  trainer:
+    build: .
+    container_name: cc_approval_trainer
+    command: ["python", "train_model.py", "--data", "/data/dataset.csv", "--target", "target", "--output", "/app/model.joblib"]
+    volumes:
+      - ./data:/data:ro
+      - ./:/app:rw
